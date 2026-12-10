@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>퇴직 위험 대시보드 · @@MODE@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a class="skip" href="#summary">요약으로 이동</a>
+<main class="workspace">
+  <header class="masthead">
+    <div>
+      <p class="mode">@@MODE@@</p>
+      <h1>퇴직 위험 대시보드</h1>
+      <p class="lede">기준일의 직원별 판단 근거와 팀의 초과근무 추이를 확인합니다.</p>
+    </div>
+    <p class="asof"><span>분석 기준일</span><strong id="basis"></strong></p>
+  </header>
+  <aside class="notice" id="mapping"></aside>
+  <form id="filters" class="filters" aria-label="공통 필터">
+    <label>본부<select id="division"><option value="">전체 본부</option></select></label>
+    <label>팀<select id="team"><option value="">전체 팀</option></select></label>
+    <label>직원 검색<input id="search" type="search" autocomplete="off"></label>
+    <label>위험 등급<select id="grade"><option value="">전체 등급</option><option>상</option><option>중</option><option>하</option><option>보류</option></select></label>
+    <button type="reset" class="quiet">초기화</button>
+  </form>
+  <section id="summary" class="panel" aria-labelledby="summary-title">
+    <div class="panel-head"><h2 id="summary-title">핵심 요약</h2><p id="summary-scope" class="scope" aria-live="polite"></p></div>
+    <div id="kpis" class="kpis"></div>
+    <p id="order-guide" class="muted">등급과 검토 순서는 결과 엑셀 기준입니다. 순서는 HR이 먼저 확인할 대상을 안내합니다.</p>
+  </section>
+  <section class="panel" aria-labelledby="people-title">
+    <div class="panel-head"><h2 id="people-title">직원별 현황</h2><p id="people-scope" class="scope" aria-live="polite"></p></div>
+    <div id="benchmarks" class="benchmarks"></div>
+    <div id="people-table"></div>
+  </section>
+  <section class="panel" aria-labelledby="org-title">
+    <div class="panel-head"><h2 id="org-title">조직 단위 분석</h2><p id="org-scope" class="scope" aria-live="polite"></p></div>
+    <div id="team-distribution" class="distribution"></div>
+    <div id="heatmap"></div>
+  </section>
+  <section class="panel" aria-labelledby="trend-title">
+    <div class="panel-head"><h2 id="trend-title">월간 변화 추이</h2><p id="trend-scope" class="scope" aria-live="polite"></p></div>
+    <div id="trend"></div>
+  </section>
+  <details class="panel" id="analysis-details">
+    <summary>상세 분석 정보</summary>
+    <p id="detail-scope" class="scope"></p>
+    <div id="analysis"></div>
+  </details>
+</main>
+<script id="dataset" type="application/json">@@DATA@@</script>
+@@NOTES@@
+<script>@@APP@@</script>
+</body>
+</html>
